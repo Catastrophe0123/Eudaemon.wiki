@@ -123,14 +123,97 @@ body = { childId: String, name: String }
 * :id is the id of the guardian 
 * cannot be accessed by CCI
 
-There is no GET route for a single Guardian profile. You can get the Guardian's data by accessing the data of the child of the guardian.
-It will automaically be populated by the appropriate guardian details - `/child/:id` route
+* There is no GET route for a single Guardian profile. You can get the Guardian's data by accessing the data of the child of the guardian.
+* It will automatically be populated by the appropriate guardian details - `/child/:id` route
+
+### `/dcpu/:id` - `GET`
+Get the dcpu's data. contains notifications if its the authorized user
+
+### `/dcpu` - `GET`
+* add queryparams `district`
+* Get DCPU data in the district
+
+### `/dcpu` - `POST`
+* Create a dcpu
+* ADMIN route
+```
+body = {district: String, name: String, inCharge: String, inChargeName: String}
+```
+
+### `/dcpu/:id` - `PUT`
+* Edit a DCPU
+* ADMIN route
+
+### `/dcpu/:id` - `DELETE`
+* delete a DCPU
+* ADMIN route
+
+### `/cwc` - `GET`
+* queryparams district
+* get cwc data in the particular district
+
+### `/cwc/:id` - `GET`
+* get CWC data with the particular id
+* returns along with notifications if its the authorized user
+
+### `/cwc` - `POST`
+* Create a CWC
+* ADMIN route
+```
+body = {district: String, name: String, inCharge: String, inChargeName: String}
+```
+
+### `/cwc/:id` - `PUT`
+* Edit a CWC
+* ADMIN route
+
+### `/cwc/:id` - `DELETE`
+* Delete a CWC
+* ADMIN route
+
+### `/po` - `GET`
+* queryparams district
+* Get the PO data from the particular district
+
+### `/po/:id` - `GET`
+* get PO data with the particular id
+* returns along with notifications if its the authorized user
+
+### `/po` - `POST`
+* create a PO
+* ADMIN route
+```
+body = {district: String, name: String}
+```
+
+### `/po/:id` - `PUT`
+* Edit a PO
+* ADMIN route
+
+### `/po/:id` - `DELETE`
+* Delete a PO
+* ADMIN route
+
+### `/notifications` - `POST`
+mark notifications as read
+```
+body = {notifications: [array of notification ids]}
+```
+Get the ID of the notification from the id property in the notifications returned in the GET request for respective user
+
+### Notifications are currently created for
+* CCI created - DCPU, CWC and PO in the district are notified
+* Child added to cci or data is updated - The CCI where the child is placed in is notified
+* DCPU created - other DCPUs, POs and CWCs in the district are notified
+* PO created - other DCPUs, POs and CWCs in the district are notified
+* CWC created - other DCPUs, POs and CWCs in the district are notified
+
 
 ### TO be Implemented
 
 * Delete routes for CCI, employee, child and guardian
-* Admin routes for creating, editing and deleting CWCs, POs and DCPUs
-* special routes for SAA if any
-* notification and messaging system - later
+* ~Admin routes for creating, editing and deleting CWCs, POs and DCPUs~
+* special routes for SAA if any - donno if required - will do later if so
+* messaging system - later
 
 
