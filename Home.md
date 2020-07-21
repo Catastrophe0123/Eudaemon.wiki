@@ -201,6 +201,22 @@ body = {notifications: [array of notification ids]}
 ```
 Get the ID of the notification from the id property in the notifications returned in the GET request for respective user
 
+### `/attendance/children` - `GET`
+* params: cci
+* returns list of children in the cci
+
+### `/attendance/children` - `POST`
+upload attendance details of the children
+```
+body = req.body = {
+	attendance: [
+		{ id: String, attendance: 'y' | 'n', name: String, timestamp: String },
+	],
+	cci: String,
+}
+```
+
+
 ### Notifications are currently created for
 * CCI created - DCPU, CWC and PO in the district are notified
 * Child added to cci or data is updated - The CCI where the child is placed in is notified
