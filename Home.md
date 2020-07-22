@@ -2,8 +2,14 @@ Welcome to the Eudaemon wiki!
 
 These are the routes that are currently implemented
 
+### Note
+* Auth token must be in the header almost all the requests sent to the backend
+* format : Authorization = Bearer `token`
+* the only public route is /login get route
+
 ### `/login` - `GET` 
-Use this data to populate the login form
+* Use this data to populate the login form
+* token not required
 ```
 body = { email: String, password: String }
 ```
@@ -71,6 +77,9 @@ body = {
 }
 These are just the required fields, Other data can be sent but are not validated in the backend
 ```
+
+### `/cci/children` - `GET`
+* pass cci name as query params
 
 ### `/cci/:id` - `PUT`
 * Update or Edit a CCI's data
