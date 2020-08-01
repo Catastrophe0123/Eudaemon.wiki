@@ -225,6 +225,17 @@ body = req.body = {
 }
 ```
 
+### `/message` - `POST`
+send a message
+```
+req.body = {receiver: String, message: String}
+```
+
+### `/message` - `GET`
+* Get all the messages between user1 and user2
+* send user1 and user2 as params
+* response will be an array of objects where each object is a message. The array will be sorted in descending order
+
 
 ### Notifications are currently created for
 * CCI created - DCPU, CWC and PO in the district are notified
